@@ -222,13 +222,18 @@ def main():
     all_agencies = {}
 
     for category, url in [("경제부처", ECO_SEARCH_URL), ("한국은행", BOK_SEARCH_URL)]:
-        article_url = get_latest_article_from_search(url)
+        if category == "경제부처":
+            article_url = "https://news.einfomax.co.kr/news/articleView.html?idxno=4445908"
+        else:
+            article_url = get_latest_article_from_search(url)
+
         if article_url:
             lines = fetch_article_content(article_url)
             parsed = parse_agencies(lines, list(TARGET_AGENCIES[category].keys()))
             all_agencies.update(parsed)
+            print(f"✅ {category} 추출 결과: {list(parsed.keys())}")
         else:
-            print(f"⚠️ {category} 관련 '이번주' 기사 링크를 찾지 못했습니다 (쿠키 만료 가능성 있음).")
+            print(f"⚠️ {category} 관련 '이번주' 기사 링크를 찾지 못했습니다.")
 
     all_agencies.update(fetch_mois_schedule(now))
 
