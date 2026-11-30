@@ -223,7 +223,7 @@ def main():
 
     for category, url in [("경제부처", ECO_SEARCH_URL), ("한국은행", BOK_SEARCH_URL)]:
         if category == "경제부처":
-            article_url = "https://news.einfomax.co.kr/news/articleView.html?idxno=4445908"
+            article_url = "https://news.einfomax.co.kr/news/articleView.html?idxno=4447121"
         else:
             article_url = get_latest_article_from_search(url)
 
